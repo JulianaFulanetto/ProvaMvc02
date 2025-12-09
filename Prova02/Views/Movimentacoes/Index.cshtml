@@ -1,0 +1,73 @@
+﻿@model IEnumerable<Prova02.Models.Movimentacao>
+
+@{
+	ViewData["Title"] = "Index";
+	var alerta = TempData["Alerta"] as string;
+}
+<h1>Index</h1>
+@if (!string.IsNullOrEmpty(alerta))
+{
+	<div class="alert alert-warning">
+		@alerta
+	</div>
+}
+<p>
+	<a asp-action="Create">Create New</a>
+</p>
+
+<form asp-controller="Produtos" asp-action="Buscar" method="get" class="mb-3">
+	<div class="input-group">
+		<input type="text" name="busca" class="form-control" placeholder="Buscar por nome, marca ou categoria..." value="@ViewData["campoBusca"]" />
+		<button class="btn btn-outline-secondary" type="submit">Buscar</button>
+	</div>
+</form>
+
+<table class="table">
+	<thead>
+		<tr>
+			<th>
+				@Html.DisplayNameFor(model => model.Produto)
+			</th>
+			<th>
+				@Html.DisplayNameFor(model => model.Usuario)
+			</th>
+			<th>
+				@Html.DisplayNameFor(model => model.Quantidade)
+			</th>
+			<th>
+				@Html.DisplayNameFor(model => model.Tipo)
+			</th>
+			<th>
+				@Html.DisplayNameFor(model => model.OrdemServico)
+			</th>
+			<th></th>
+		</tr>
+	</thead>
+	<tbody>
+		@foreach (var item in Model)
+		{
+			<tr>
+				<td>
+					@Html.DisplayFor(modelItem => item.Produto.Nome)
+				</td>
+				<td>
+					@Html.DisplayFor(modelItem => item.Usuario.Email)
+				</td>
+				<td>
+					@Html.DisplayFor(modelItem => item.Quantidade)
+				</td>
+				<td>
+					@Html.DisplayFor(modelItem => item.Tipo)
+				</td>
+				<td>
+					@Html.DisplayFor(modelItem => item.OrdemServico)
+				</td>
+				<td>
+					<a asp-action="Edit" asp-route-id="@item.MovimentacaoId">Edit</a> |
+					<a asp-action="Details" asp-route-id="@item.MovimentacaoId">Details</a> |
+					<a asp-action="Delete" asp-route-id="@item.MovimentacaoId">Delete</a>
+				</td>
+			</tr>
+		}
+	</tbody>
+</table>
